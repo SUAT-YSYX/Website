@@ -1,0 +1,29 @@
+server {
+    listen 80;
+    server_name suat.ysyx.org;
+    client_max_body_size 2048M;
+    client_body_timeout 600s;      # 读取请求体的超时时间
+    send_timeout 600s;             # 发送响应的超时时间
+    proxy_read_timeout 600s;       # 代理读取超时
+    proxy_connect_timeout 600s;    # 代理连接超时
+    
+    location / {
+        proxy_pass http://localhost:3007;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+    
+    location /uploads {
+        proxy_pass http://localhost:3007;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

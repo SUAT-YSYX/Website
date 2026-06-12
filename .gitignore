@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+logs/*
+!logs/.gitkeep
+
+# Uploads (用户上传的文件)
+uploads/*
+!uploads/.gitkeep
+
+# Data (运行时数据)
+data/data.json
+!data/.gitkeep
+
+# Backup files
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# PM2
+.pm2/
+
+# Nginx backup
+nginx_backup/
+
+# VitePress cache
+docs/.vitepress/cache/
+
+# Embedded wiki (has its own repo)
+docs/embedded_wiki
