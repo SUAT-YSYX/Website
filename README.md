@@ -1,19 +1,26 @@
 # SUAT-YSYX 资源中心
 
-一个基于 VitePress 的简洁资源管理平台，提供文件下载和公告发布功能。
+一个基于 VitePress 和 Express 的资源管理平台，提供文件下载和公告发布功能。
 
 ---
 
 ## 🎯 项目简介
 
-本项目是 SUAT-YSYX 工作室的资源管理平台，经过优化重构，专注于两大核心功能：
+本项目是 SUAT-YSYX 工作室的资源管理平台，专注于两大核心功能：
 
 - **📁 文件下载**: 提供课程资料、开发工具、电子书籍等资源的分类下载
 - **📢 公告中心**: 发布重要通知、活动资讯和技术分享
+- **🔐 管理后台**: 管理员可上传文件、发布公告
 
 ---
 
 ## 🚀 快速开始
+
+### 前置要求
+
+- Node.js >= 18
+- npm >= 9
+- PM2 (全局安装): `npm install -g pm2`
 
 ### 安装依赖
 
@@ -35,12 +42,16 @@ npm run docs:dev
 npm run docs:build
 ```
 
-构建输出位于 `docs/.vitepress/dist/` 目录。
+构建输出位于 `dist/` 目录。
 
-### 预览构建结果
+### 启动服务
 
 ```bash
-npm run docs:preview
+# 使用 PM2 启动
+pm2 start ecosystem.config.js
+
+# 或使用启动脚本
+bash scripts/start.sh
 ```
 
 ---
@@ -49,42 +60,55 @@ npm run docs:preview
 
 ```
 wiki/
-├── docs/                          # 文档源文件
-│   ├── .vitepress/               # VitePress 配置
-│   │   ├── config.mts           # 网站配置文件
-│   │   └── dist/                # 构建输出
-│   ├── public/                   # 静态资源
-│   │   ├── source/              # 下载文件
-│   │   ├── books/               # 电子书
-│   │   └── games/               # 游戏文件
-│   ├── files/                    # 文件下载页面
-│   │   ├── courses.md           # 课程资料
-│   │   ├── tools.md             # 开发工具
-│   │   ├── books.md             # 电子书籍
-│   │   └── others.md            # 其他资源
-│   ├── announcements/            # 公告页面
-│   │   ├── important.md         # 重要通知
-│   │   ├── events.md            # 活动资讯
-│   │   └── tech.md              # 技术分享
-│   ├── index.md                  # 首页
-│   ├── files.md                  # 文件下载主页
-│   └── announcements.md          # 公告中心主页
-├── package.json                   # 项目配置
-├── build.sh                       # 构建脚本
-├── ADMIN_GUIDE.md                # 后台管理教程
-└── README.md                     # 本文件
+├── app.js                     # Express 后端服务
+├── data/                      # 数据存储目录
+│   └── data.json              # 运行时数据
+├── dist/                      # VitePress 构建输出
+├── docs/                      # VitePress 源文件
+│   ├── .vitepress/            # VitePress 配置
+│   │   └── config.mts        # 网站配置文件
+│   ├── files/                 # 文件下载页面
+│   ├── announcements/         # 公告页面
+│   ├── index.md               # 首页
+│   └── ...
+├── logs/                      # 日志目录
+├── nginx/                     # Nginx 配置
+├── scripts/                   # 脚本目录
+│   ├── start.sh               # 启动脚本
+│   └── build.sh               # 构建脚本
+├── uploads/                   # 上传文件目录
+├── ecosystem.config.js        # PM2 配置
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 📖 管理指南
+## 🛠️ 常用命令
 
-详细的后台管理教程请查看 [ADMIN_GUIDE.md](./ADMIN_GUIDE.md)，包含：
+```bash
+# 查看服务状态
+pm2 status
 
-- 文件上传和管理
-- 公告发布和编辑
-- 网站配置修改
-- 部署和维护
+# 查看日志
+pm2 logs suat-wiki
+
+# 重启服务
+pm2 restart suat-wiki
+
+# 停止服务
+pm2 stop suat-wiki
+
+# 重新构建并启动
+bash scripts/start.sh
+```
+
+---
+
+## 🌐 访问地址
+
+- **主站**: http://suat.ysyx.org
+- **管理后台**: http://suat.ysyx.org/admin.html
 
 ---
 
@@ -107,14 +131,24 @@ wiki/
 
 ## 🛠️ 技术栈
 
-- **框架**: VitePress 1.5.0
-- **语言**: TypeScript / Markdown
+- **前端**: VitePress 1.5.0 (Vue 3)
+- **后端**: Express.js
+- **进程管理**: PM2
+- **Web服务器**: Nginx
 - **构建工具**: Vite
-- **运行环境**: Node.js
 
 ---
 
 ## 📝 更新日志
+
+### v3.0.0 (2026-06-12)
+
+**重构优化**:
+- ✨ 重组项目结构，规范化文件管理
+- 🗑️ 清理冗余文件
+- 📦 添加 PM2 进程管理
+- 📚 完善项目文档
+- 🔧 添加 Git 版本控制
 
 ### v2.0.0 (2025-12-15)
 
@@ -123,12 +157,6 @@ wiki/
 - 🎨 重新设计首页和导航
 - 📁 优化文件分类管理
 - 📢 改进公告展示方式
-- 📚 完善文档和教程
-
-**技术改进**:
-- 更新 VitePress 配置
-- 优化构建流程
-- 提升页面加载速度
 
 ---
 
@@ -163,4 +191,4 @@ wiki/
 
 ---
 
-**SUAT-YSYX Studio** © 2024-2025
+**SUAT-YSYX Studio** © 2024-2026

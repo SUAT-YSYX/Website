@@ -265,7 +265,7 @@ app.delete('/api/files/:filename', (req, res) => {
 
 // 静态文件服务 - 特殊路由优先
 app.use('/admin.html', (req, res) => {
-  res.sendFile(path.join(__dirname, 'build/admin.html'));
+  res.sendFile(path.join(__dirname, 'dist/admin.html'));
 });
 
 
@@ -276,7 +276,7 @@ app.use('/uploads', express.static('uploads'));
 app.use('/source', express.static('/home/ysyx-user/public/source'));
 
 // VitePress构建输出静态文件服务
-app.use(express.static('vitepress_dist_new2'));
+app.use(express.static('dist'));
 
 // 根目录静态文件服务（最后）
 app.use(express.static(__dirname));
